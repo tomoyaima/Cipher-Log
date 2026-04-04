@@ -101,6 +101,8 @@ async function main() {
             { name: 'security-assessment-and-testing',      color: 'purple' },
             { name: 'security-operations',                  color: 'pink' },
             { name: 'software-development-security',        color: 'gray' },
+            { name: 'aws',                                   color: 'yellow' },
+            { name: 'azure',                                 color: 'blue' },
           ],
         },
       },

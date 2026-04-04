@@ -25,7 +25,9 @@
     "identity-and-access-management": "アイデンティティとアクセス管理",
     "security-assessment-and-testing": "セキュリティの評価とテスト",
     "security-operations": "セキュリティ運用",
-    "software-development-security": "ソフトウェア開発のセキュリティ"
+    "software-development-security": "ソフトウェア開発のセキュリティ",
+    "aws": "AWS",
+    "azure": "Azure"
   },
   "about": {
     "profile": "プロフィール",

@@ -7,6 +7,8 @@ export type CISSPDomain =
   | 'security-assessment-and-testing'
   | 'security-operations'
   | 'software-development-security'
+  | 'aws'
+  | 'azure'
 
 export const CISSP_DOMAINS: { slug: CISSPDomain; colorKey: string }[] = [
   { slug: 'security-and-risk-management',          colorKey: 'risk'     },
@@ -17,6 +19,8 @@ export const CISSP_DOMAINS: { slug: CISSPDomain; colorKey: string }[] = [
   { slug: 'security-assessment-and-testing',        colorKey: 'testing'  },
   { slug: 'security-operations',                    colorKey: 'ops'      },
   { slug: 'software-development-security',          colorKey: 'software' },
+  { slug: 'aws',                                    colorKey: 'aws'      },
+  { slug: 'azure',                                  colorKey: 'azure'    },
 ]
 
 export const DOMAIN_COLOR: Record<string, string> = {
@@ -28,4 +32,6 @@ export const DOMAIN_COLOR: Record<string, string> = {
   testing:  '#059669',
   ops:      '#D97706',
   software: '#0891B2',
+  aws:      '#FF9900',
+  azure:    '#0078D4',
 }

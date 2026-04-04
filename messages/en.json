@@ -25,7 +25,9 @@
     "identity-and-access-management": "Identity & Access Management",
     "security-assessment-and-testing": "Security Assessment & Testing",
     "security-operations": "Security Operations",
-    "software-development-security": "Software Development Security"
+    "software-development-security": "Software Development Security",
+    "aws": "AWS",
+    "azure": "Azure"
   },
   "about": {
     "profile": "Profile",
