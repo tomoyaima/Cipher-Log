@@ -2,13 +2,22 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Link } from '@/i18n/navigation'
-import { LocaleSwitcher } from '@/components/ui/LocaleSwitcher'
-import { Shield, Menu, X } from 'lucide-react'
+import { useLocale } from 'next-intl'
+import { Link, usePathname, useRouter } from '@/i18n/navigation'
+import { Shield, Menu, X, Languages } from 'lucide-react'
 
 export function Header() {
   const t = useTranslations('nav')
+  const locale = useLocale()
+  const pathname = usePathname()
+  const router = useRouter()
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const toggleLocale = () => {
+    const nextLocale = locale === 'en' ? 'ja' : 'en'
+    router.replace(pathname, { locale: nextLocale })
+    setMenuOpen(false)
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-surface-overlay bg-surface/90 backdrop-blur-sm">
@@ -18,7 +27,7 @@ export function Header() {
           <span className="text-lg tracking-tight">CipherLog</span>
         </Link>
 
-        <nav className="flex items-center gap-4 sm:gap-6">
+        <nav className="flex items-center gap-6">
           {/* Desktop links */}
           <Link href="/" className="hidden text-sm text-ink-secondary transition-colors hover:text-ink sm:block">
             {t('home')}
@@ -26,11 +35,10 @@ export function Header() {
           <Link href="/about" className="hidden text-sm text-ink-secondary transition-colors hover:text-ink sm:block">
             {t('about')}
           </Link>
-          <LocaleSwitcher />
 
-          {/* Hamburger button (mobile only) */}
+          {/* Hamburger button (all sizes) */}
           <button
-            className="flex items-center sm:hidden"
+            className="flex items-center"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="メニューを開く"
           >
@@ -39,24 +47,39 @@ export function Header() {
         </nav>
       </div>
 
-      {/* Mobile dropdown */}
+      {/* Dropdown menu */}
       {menuOpen && (
-        <div className="border-t border-surface-overlay bg-surface/95 backdrop-blur-sm sm:hidden">
-          <div className="flex flex-col px-4 py-3 gap-1">
-            <Link
-              href="/"
-              className="rounded-lg px-3 py-2.5 text-sm text-ink-secondary hover:bg-surface-subtle hover:text-ink"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t('home')}
-            </Link>
-            <Link
-              href="/about"
-              className="rounded-lg px-3 py-2.5 text-sm text-ink-secondary hover:bg-surface-subtle hover:text-ink"
-              onClick={() => setMenuOpen(false)}
-            >
-              {t('about')}
-            </Link>
+        <div className="border-t border-surface-overlay bg-surface/95 backdrop-blur-sm">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col py-3 gap-1">
+              {/* Mobile-only nav links */}
+              <Link
+                href="/"
+                className="rounded-lg px-3 py-2.5 text-sm text-ink-secondary hover:bg-surface-subtle hover:text-ink sm:hidden"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t('home')}
+              </Link>
+              <Link
+                href="/about"
+                className="rounded-lg px-3 py-2.5 text-sm text-ink-secondary hover:bg-surface-subtle hover:text-ink sm:hidden"
+                onClick={() => setMenuOpen(false)}
+              >
+                {t('about')}
+              </Link>
+
+              {/* Divider (mobile only) */}
+              <div className="my-1 border-t border-surface-overlay sm:hidden" />
+
+              {/* Language switcher (all sizes) */}
+              <button
+                onClick={toggleLocale}
+                className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-ink-secondary hover:bg-surface-subtle hover:text-ink text-left"
+              >
+                <Languages className="h-4 w-4" />
+                {locale === 'en' ? '日本語に切り替え' : 'Switch to English'}
+              </button>
+            </div>
           </div>
         </div>
       )}
