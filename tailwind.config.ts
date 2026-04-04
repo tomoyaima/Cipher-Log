@@ -59,6 +59,32 @@ const config: Config = {
             '--tw-prose-pre-bg':        '#0D1117',
             '--tw-prose-hr':            theme('colors.surface.overlay'),
             '--tw-prose-quote-borders': theme('colors.accent.DEFAULT'),
+            '--tw-prose-th-borders':    theme('colors.surface.overlay'),
+            '--tw-prose-td-borders':    theme('colors.surface.overlay'),
+            // Table styles
+            table: {
+              width: '100%',
+              borderCollapse: 'collapse',
+              fontSize: '0.9em',
+            },
+            'thead th': {
+              background: theme('colors.surface.subtle'),
+              padding: '0.6em 1em',
+              textAlign: 'left',
+              fontWeight: '600',
+              borderBottom: `2px solid ${theme('colors.surface.overlay')}`,
+            },
+            'tbody td': {
+              padding: '0.6em 1em',
+              borderBottom: `1px solid ${theme('colors.surface.overlay')}`,
+              verticalAlign: 'top',
+            },
+            'tbody tr:last-child td': {
+              borderBottom: 'none',
+            },
+            'tbody tr:hover': {
+              background: theme('colors.surface.subtle'),
+            },
           },
         },
       }),
