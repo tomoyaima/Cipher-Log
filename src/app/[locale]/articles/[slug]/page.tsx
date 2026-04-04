@@ -81,12 +81,13 @@ function ArticleContent({ article, locale }: { article: Article; locale: string 
         <footer className="mt-12 border-t border-surface-overlay pt-6">
           <div className="flex flex-wrap gap-2">
             {article.tags.map((tag) => (
-              <span
+              <Link
                 key={tag}
-                className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-ink-secondary"
+                href={`/?tag=${encodeURIComponent(tag)}`}
+                className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-ink-secondary transition-colors hover:bg-accent-muted hover:text-accent"
               >
                 #{tag}
-              </span>
+              </Link>
             ))}
           </div>
         </footer>

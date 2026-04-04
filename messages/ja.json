@@ -41,6 +41,11 @@
   "category": {
     "articlesIn": "カテゴリ："
   },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "お探しのページは存在しないか、移動した可能性があります。",
+    "backHome": "ホームに戻る"
+  },
   "search": {
     "clearFilters": "フィルターをクリア",
     "noResults": "該当する記事が見つかりませんでした。"

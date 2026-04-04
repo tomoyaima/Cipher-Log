@@ -1,6 +1,7 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
+import { useSearchParams, useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { X } from 'lucide-react'
 import type { Article } from '@/lib/articles'
@@ -14,8 +15,16 @@ interface ArticleFilterProps {
 
 export function ArticleFilter({ allArticles, locale }: ArticleFilterProps) {
   const t = useTranslations()
+  const searchParams = useSearchParams()
+  const router = useRouter()
   const [selectedDomain, setSelectedDomain] = useState<string | null>(null)
   const [selectedTag, setSelectedTag] = useState<string | null>(null)
+
+  // URLパラメータからフィルターを初期化
+  useEffect(() => {
+    const tag = searchParams.get('tag')
+    if (tag) setSelectedTag(tag)
+  }, [searchParams])
 
   const domains = useMemo(() => {
     const seen = new Set<string>()
@@ -45,6 +54,7 @@ export function ArticleFilter({ allArticles, locale }: ArticleFilterProps) {
   function clearFilters() {
     setSelectedDomain(null)
     setSelectedTag(null)
+    router.replace(window.location.pathname)
   }
 
   return (
