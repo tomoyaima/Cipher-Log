@@ -15,13 +15,34 @@ interface ArticlePageProps {
   params: Promise<{ locale: string; slug: string }>
 }
 
+const SITE_URL = 'https://cipher-log.vercel.app'
+
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { locale, slug } = await params
   const article = await getArticleBySlug(slug, locale)
   if (!article) return {}
+
+  const url = `${SITE_URL}/${locale}/articles/${slug}`
+  const ogImage = `/api/og?title=${encodeURIComponent(article.title)}&description=${encodeURIComponent(article.description)}&domain=${encodeURIComponent(article.domain)}`
+
   return {
     title: article.title,
     description: article.description,
+    openGraph: {
+      type: 'article',
+      url,
+      title: article.title,
+      description: article.description,
+      publishedTime: article.date,
+      tags: article.tags,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: article.title }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: article.title,
+      description: article.description,
+      images: [ogImage],
+    },
   }
 }
 

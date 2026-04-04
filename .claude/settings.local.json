@@ -19,7 +19,8 @@
       "Bash(grep -n \"import { Link }\" /Users/imamuratomoya/Desktop/cipher-log/src/app/[locale]/articles/[slug]/page.tsx)",
       "Bash(node -e \":*)",
       "Bash(/opt/homebrew/bin/node -e \":*)",
-      "Bash(chmod +x /Users/imamuratomoya/Desktop/cipher-log/scripts/push.sh)"
+      "Bash(chmod +x /Users/imamuratomoya/Desktop/cipher-log/scripts/push.sh)",
+      "Bash(/opt/homebrew/bin/node node_modules/.bin/next build)"
     ]
   }
 }

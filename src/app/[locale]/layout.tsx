@@ -8,12 +8,29 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import '../globals.css'
 
+const SITE_URL = 'https://cipher-log.vercel.app'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: '%s | CipherLog',
     default: 'CipherLog — Security Knowledge for the Modern Defender',
   },
-  description: 'In-depth security articles covering all CISSP domains.',
+  description: 'In-depth security articles covering CISSP domains, AWS, and Azure security.',
+  openGraph: {
+    siteName: 'CipherLog',
+    type: 'website',
+    url: SITE_URL,
+    title: 'CipherLog — Security Knowledge for the Modern Defender',
+    description: 'In-depth security articles covering CISSP domains, AWS, and Azure security.',
+    images: [{ url: '/api/og?title=CipherLog&description=Security+Knowledge+for+the+Modern+Defender', width: 1200, height: 630, alt: 'CipherLog' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'CipherLog — Security Knowledge for the Modern Defender',
+    description: 'In-depth security articles covering CISSP domains, AWS, and Azure security.',
+    images: ['/api/og?title=CipherLog&description=Security+Knowledge+for+the+Modern+Defender'],
+  },
 }
 
 interface LocaleLayoutProps {

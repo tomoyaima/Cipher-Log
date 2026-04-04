@@ -9,10 +9,30 @@ interface HomePageProps {
   params: Promise<{ locale: string }>
 }
 
+const SITE_URL = 'https://cipher-log.vercel.app'
+
 export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'home' })
-  return { title: t('tagline') }
+  const title = t('tagline')
+  const description = 'In-depth security articles covering CISSP domains, AWS, and Azure security.'
+
+  return {
+    title,
+    openGraph: {
+      type: 'website',
+      url: `${SITE_URL}/${locale}`,
+      title: `${title} | CipherLog`,
+      description,
+      images: [{ url: `/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`, width: 1200, height: 630, alt: 'CipherLog' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | CipherLog`,
+      description,
+      images: [`/api/og?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`],
+    },
+  }
 }
 
 export default async function HomePage({ params }: HomePageProps) {
