@@ -1,0 +1,86 @@
+[
+  {
+    "nameJa": "Associate of ISC2",
+    "nameEn": "Associate of ISC2",
+    "org": "ISC2",
+    "issued": "2026年4月",
+    "expires": "2027年4月"
+  },
+  {
+    "nameJa": "マイクロソフト認定: Azure 開発者アソシエイト",
+    "nameEn": "Microsoft Certified: Azure Developer Associate",
+    "org": "Microsoft",
+    "issued": "2025年7月",
+    "expires": "2026年7月"
+  },
+  {
+    "nameJa": "情報処理安全確保支援士",
+    "nameEn": "Registered Information Security Specialist",
+    "org": "IPA",
+    "issued": "2024年12月",
+    "expires": null
+  },
+  {
+    "nameJa": "AWS Certified Developer – Associate",
+    "nameEn": "AWS Certified Developer – Associate",
+    "org": "AWS",
+    "issued": "2024年8月",
+    "expires": "2027年8月"
+  },
+  {
+    "nameJa": "AWS Certified Solutions Architect – Associate",
+    "nameEn": "AWS Certified Solutions Architect – Associate",
+    "org": "AWS",
+    "issued": "2023年12月",
+    "expires": "2026年12月"
+  },
+  {
+    "nameJa": "Microsoft Certified: Azure Solutions Architect Expert",
+    "nameEn": "Microsoft Certified: Azure Solutions Architect Expert",
+    "org": "Microsoft",
+    "issued": "2023年8月",
+    "expires": "2025年8月"
+  },
+  {
+    "nameJa": "Microsoft Certified: Azure Administrator Associate",
+    "nameEn": "Microsoft Certified: Azure Administrator Associate",
+    "org": "Microsoft",
+    "issued": "2023年6月",
+    "expires": "2025年6月"
+  },
+  {
+    "nameJa": "Microsoft Certified: Azure Fundamentals",
+    "nameEn": "Microsoft Certified: Azure Fundamentals",
+    "org": "Microsoft",
+    "issued": "2023年6月",
+    "expires": "2025年6月"
+  },
+  {
+    "nameJa": "応用情報技術者試験",
+    "nameEn": "Applied Information Technology Engineer",
+    "org": "IPA",
+    "issued": "2023年1月",
+    "expires": null
+  },
+  {
+    "nameJa": "AWS Certified Cloud Practitioner",
+    "nameEn": "AWS Certified Cloud Practitioner",
+    "org": "AWS",
+    "issued": "2022年12月",
+    "expires": "2026年12月"
+  },
+  {
+    "nameJa": "TOEIC 公開テスト 665点",
+    "nameEn": "TOEIC 665",
+    "org": "ETS",
+    "issued": "2019年4月",
+    "expires": null
+  },
+  {
+    "nameJa": "基本情報技術者",
+    "nameEn": "Fundamental Information Technology Engineer",
+    "org": "IPA",
+    "issued": "2018年11月",
+    "expires": null
+  }
+]

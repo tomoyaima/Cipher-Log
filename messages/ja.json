@@ -37,7 +37,7 @@
     "bio": "CISSPの8ドメインにまたがる実践的なセキュリティトピックを、防御者と開発者の双方にとってわかりやすい形で解説しています。"
   },
   "sidebar": {
-    "cisspdDomains": "CISSPドメイン",
+    "cisspdDomains": "ドメイン",
     "recentActivity": "最近の活動"
   },
   "category": {

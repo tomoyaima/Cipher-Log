@@ -16,7 +16,10 @@
       "Bash(git -C /Users/imamuratomoya/Desktop/cipher-log ls-files)",
       "WebFetch(domain:cipher-log.vercel.app)",
       "Bash(/opt/homebrew/bin/node scripts/create-sample-article.js)",
-      "Bash(grep -n \"import { Link }\" /Users/imamuratomoya/Desktop/cipher-log/src/app/[locale]/articles/[slug]/page.tsx)"
+      "Bash(grep -n \"import { Link }\" /Users/imamuratomoya/Desktop/cipher-log/src/app/[locale]/articles/[slug]/page.tsx)",
+      "Bash(node -e \":*)",
+      "Bash(/opt/homebrew/bin/node -e \":*)",
+      "Bash(chmod +x /Users/imamuratomoya/Desktop/cipher-log/scripts/push.sh)"
     ]
   }
 }

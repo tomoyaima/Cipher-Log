@@ -37,7 +37,7 @@
     "bio": "I write about practical security topics across the CISSP domains, with a focus on making complex concepts accessible to both defenders and developers."
   },
   "sidebar": {
-    "cisspdDomains": "CISSP Domains",
+    "cisspdDomains": "Domains",
     "recentActivity": "Recent Activity"
   },
   "category": {
