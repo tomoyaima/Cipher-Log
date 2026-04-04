@@ -7,7 +7,13 @@
       "Bash(/opt/homebrew/bin/npm install:*)",
       "Bash(/opt/homebrew/bin/node /opt/homebrew/bin/npm install)",
       "Bash(/opt/homebrew/bin/node /opt/homebrew/bin/npm install nextjs-toploader)",
-      "Bash(pkill -f \"next dev\")"
+      "Bash(pkill -f \"next dev\")",
+      "Bash(git add:*)",
+      "Bash(git -C /Users/imamuratomoya/Desktop/cipher-log status)",
+      "Bash(git -C /Users/imamuratomoya/Desktop/cipher-log status -u)",
+      "Bash(git -C /Users/imamuratomoya/Desktop/cipher-log diff --name-only HEAD)",
+      "Bash(git -C /Users/imamuratomoya/Desktop/cipher-log ls-files --deleted)",
+      "Bash(git -C /Users/imamuratomoya/Desktop/cipher-log ls-files)"
     ]
   }
 }
