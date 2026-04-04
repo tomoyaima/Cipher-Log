@@ -20,7 +20,8 @@
       "Bash(node -e \":*)",
       "Bash(/opt/homebrew/bin/node -e \":*)",
       "Bash(chmod +x /Users/imamuratomoya/Desktop/cipher-log/scripts/push.sh)",
-      "Bash(/opt/homebrew/bin/node node_modules/.bin/next build)"
+      "Bash(/opt/homebrew/bin/node node_modules/.bin/next build)",
+      "Bash(npm install:*)"
     ]
   }
 }
