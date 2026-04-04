@@ -10,6 +10,7 @@ import type { Article } from '@/lib/articles'
 import { formatDate } from '@/lib/utils'
 import type { CISSPDomain } from '@/lib/categories'
 import { Clock, ChevronLeft } from 'lucide-react'
+import { ShareButtons } from '@/components/article/ShareButtons'
 
 interface ArticlePageProps {
   params: Promise<{ locale: string; slug: string }>
@@ -51,14 +52,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const article = await getArticleBySlug(slug, locale)
   if (!article) notFound()
 
+  const articleUrl = `${SITE_URL}/${locale}/articles/${slug}`
+
   return (
     <SidebarLayout>
-      <ArticleContent article={article} locale={locale} />
+      <ArticleContent article={article} locale={locale} url={articleUrl} />
     </SidebarLayout>
   )
 }
 
-function ArticleContent({ article, locale }: { article: Article; locale: string }) {
+function ArticleContent({ article, locale, url }: { article: Article; locale: string; url: string }) {
   const t = useTranslations()
 
   return (
@@ -89,17 +92,18 @@ function ArticleContent({ article, locale }: { article: Article; locale: string 
 
         <p className="text-lg text-ink-secondary">{article.description}</p>
 
-        <div className="border-t border-surface-overlay pt-4">
+        <div className="flex items-center justify-between border-t border-surface-overlay pt-4">
           <time className="text-sm text-ink-tertiary">
             {t('article.publishedOn', { date: formatDate(article.date, locale) })}
           </time>
+          <ShareButtons title={article.title} url={url} />
         </div>
       </header>
 
       <ArticleBody markdown={article.body} />
 
-      {article.tags.length > 0 && (
-        <footer className="mt-12 border-t border-surface-overlay pt-6">
+      <footer className="mt-12 border-t border-surface-overlay pt-6 space-y-4">
+        {article.tags.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {article.tags.map((tag) => (
               <Link
@@ -111,8 +115,14 @@ function ArticleContent({ article, locale }: { article: Article; locale: string 
               </Link>
             ))}
           </div>
-        </footer>
-      )}
+        )}
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-ink-tertiary">
+            {locale === 'ja' ? 'この記事をシェア' : 'Share this article'}
+          </span>
+          <ShareButtons title={article.title} url={url} />
+        </div>
+      </footer>
     </article>
   )
 }
