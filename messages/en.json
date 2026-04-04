@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "categories": "Categories"
+  },
+  "home": {
+    "featured": "Featured",
+    "latest": "Latest Articles",
+    "readMore": "Read more",
+    "tagline": "Security knowledge for the modern defender"
+  },
+  "article": {
+    "readingTime": "{minutes} min read",
+    "publishedOn": "Published on {date}",
+    "domain": "Domain",
+    "backToHome": "Back to Home",
+    "tableOfContents": "Table of Contents"
+  },
+  "domains": {
+    "security-and-risk-management": "Security & Risk Management",
+    "asset-security": "Asset Security",
+    "security-architecture-and-engineering": "Security Architecture & Engineering",
+    "communication-and-network-security": "Communication & Network Security",
+    "identity-and-access-management": "Identity & Access Management",
+    "security-assessment-and-testing": "Security Assessment & Testing",
+    "security-operations": "Security Operations",
+    "software-development-security": "Software Development Security"
+  },
+  "about": {
+    "profile": "Profile",
+    "certifications": "Certifications",
+    "publications": "Publications",
+    "headline": "Security researcher and educator specializing in enterprise security architecture.",
+    "bio": "I write about practical security topics across the CISSP domains, with a focus on making complex concepts accessible to both defenders and developers."
+  },
+  "sidebar": {
+    "cisspdDomains": "CISSP Domains",
+    "recentActivity": "Recent Activity"
+  },
+  "category": {
+    "articlesIn": "Articles in"
+  },
+  "search": {
+    "clearFilters": "Clear filters",
+    "noResults": "No articles found."
+  }
+}

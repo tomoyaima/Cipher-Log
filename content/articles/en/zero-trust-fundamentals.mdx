@@ -1,0 +1,58 @@
+---
+title: "Zero Trust Fundamentals: Never Trust, Always Verify"
+description: "A deep dive into Zero Trust architecture principles and how to implement them in modern enterprise environments."
+date: "2024-01-15"
+locale: "en"
+slug: "zero-trust-fundamentals"
+domain: "security-architecture-and-engineering"
+featured: true
+tags: ["zero-trust", "architecture", "enterprise"]
+---
+
+## What is Zero Trust?
+
+Zero Trust is a security model that operates on the principle of **"never trust, always verify."** Unlike traditional perimeter-based security, Zero Trust assumes that threats exist both inside and outside the network.
+
+> "The perimeter is dead. Long live the identity perimeter."
+
+## Core Principles
+
+### 1. Verify Explicitly
+
+Always authenticate and authorize based on all available data points:
+
+- User identity and location
+- Device health status
+- Service or workload context
+- Data classification
+
+### 2. Use Least Privilege Access
+
+Limit user access with just-in-time and just-enough-access (JIT/JEA):
+
+```bash
+# Example: Granting temporary elevated access
+aws sts assume-role \
+  --role-arn arn:aws:iam::123456789012:role/AdminRole \
+  --role-session-name "TempAccess" \
+  --duration-seconds 3600
+```
+
+### 3. Assume Breach
+
+Minimize blast radius and segment access. Verify end-to-end encryption and use analytics to get visibility and drive threat detection.
+
+## Implementation Roadmap
+
+| Phase | Focus | Duration |
+|-------|-------|----------|
+| 1 | Identity & MFA | 1-3 months |
+| 2 | Device compliance | 2-4 months |
+| 3 | Network segmentation | 3-6 months |
+| 4 | Data protection | 4-8 months |
+
+## CISSP Relevance
+
+Zero Trust directly maps to **Domain 3: Security Architecture and Engineering**, particularly around secure design principles and the concept of defense in depth.
+
+It also touches **Domain 5: Identity and Access Management** through its heavy reliance on strong authentication and authorization frameworks.

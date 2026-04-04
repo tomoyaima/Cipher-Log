@@ -1,0 +1,96 @@
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
+import { useTranslations } from 'next-intl'
+import { SidebarLayout } from '@/components/layout/SidebarLayout'
+import { ArticleBody } from '@/components/article/ArticleBody'
+import { Badge } from '@/components/ui/Badge'
+import { Link } from '@/i18n/navigation'
+import { getArticleBySlug } from '@/lib/articles'
+import type { Article } from '@/lib/articles'
+import { formatDate } from '@/lib/utils'
+import type { CISSPDomain } from '@/lib/categories'
+import { Clock, ChevronLeft } from 'lucide-react'
+
+interface ArticlePageProps {
+  params: Promise<{ locale: string; slug: string }>
+}
+
+export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
+  const { locale, slug } = await params
+  const article = await getArticleBySlug(slug, locale)
+  if (!article) return {}
+  return {
+    title: article.title,
+    description: article.description,
+  }
+}
+
+export default async function ArticlePage({ params }: ArticlePageProps) {
+  const { locale, slug } = await params
+  const article = await getArticleBySlug(slug, locale)
+  if (!article) notFound()
+
+  return (
+    <SidebarLayout>
+      <ArticleContent article={article} locale={locale} />
+    </SidebarLayout>
+  )
+}
+
+function ArticleContent({ article, locale }: { article: Article; locale: string }) {
+  const t = useTranslations()
+
+  return (
+    <article className="max-w-article">
+      <Link
+        href="/"
+        className="mb-6 inline-flex items-center gap-1 text-sm text-ink-tertiary hover:text-ink"
+      >
+        <ChevronLeft className="h-4 w-4" />
+        {t('article.backToHome')}
+      </Link>
+
+      <header className="mb-8 space-y-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <Badge
+            domain={article.domain as CISSPDomain}
+            label={t(`domains.${article.domain}`)}
+          />
+          <span className="flex items-center gap-1 text-xs text-ink-tertiary">
+            <Clock className="h-3 w-3" />
+            {t('article.readingTime', { minutes: article.readingTimeMinutes })}
+          </span>
+        </div>
+
+        <h1 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+          {article.title}
+        </h1>
+
+        <p className="text-lg text-ink-secondary">{article.description}</p>
+
+        <div className="border-t border-surface-overlay pt-4">
+          <time className="text-sm text-ink-tertiary">
+            {t('article.publishedOn', { date: formatDate(article.date, locale) })}
+          </time>
+        </div>
+      </header>
+
+      <ArticleBody markdown={article.body} />
+
+      {article.tags.length > 0 && (
+        <footer className="mt-12 border-t border-surface-overlay pt-6">
+          <div className="flex flex-wrap gap-2">
+            {article.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-full bg-surface-subtle px-3 py-1 text-xs text-ink-secondary"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
+        </footer>
+      )}
+    </article>
+  )
+}

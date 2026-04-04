@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Claude_Preview__preview_start",
+      "Read(//usr/local/bin/**)",
+      "Read(//Users/imamuratomoya/.nvm/versions/**)",
+      "Bash(/opt/homebrew/bin/npm install:*)",
+      "Bash(/opt/homebrew/bin/node /opt/homebrew/bin/npm install)",
+      "Bash(/opt/homebrew/bin/node /opt/homebrew/bin/npm install nextjs-toploader)",
+      "Bash(pkill -f \"next dev\")"
+    ]
+  }
+}

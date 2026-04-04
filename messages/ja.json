@@ -1,0 +1,48 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "about": "著者について",
+    "categories": "カテゴリ"
+  },
+  "home": {
+    "featured": "注目記事",
+    "latest": "最新記事",
+    "readMore": "続きを読む",
+    "tagline": "現代のセキュリティ担当者のための専門知識"
+  },
+  "article": {
+    "readingTime": "{minutes} 分で読める",
+    "publishedOn": "{date} 公開",
+    "domain": "ドメイン",
+    "backToHome": "ホームに戻る",
+    "tableOfContents": "目次"
+  },
+  "domains": {
+    "security-and-risk-management": "セキュリティとリスク管理",
+    "asset-security": "資産のセキュリティ",
+    "security-architecture-and-engineering": "セキュリティアーキテクチャとエンジニアリング",
+    "communication-and-network-security": "通信とネットワークのセキュリティ",
+    "identity-and-access-management": "アイデンティティとアクセス管理",
+    "security-assessment-and-testing": "セキュリティの評価とテスト",
+    "security-operations": "セキュリティ運用",
+    "software-development-security": "ソフトウェア開発のセキュリティ"
+  },
+  "about": {
+    "profile": "プロフィール",
+    "certifications": "保有資格",
+    "publications": "出版物・登壇歴",
+    "headline": "エンタープライズセキュリティアーキテクチャを専門とするセキュリティ研究者・教育者。",
+    "bio": "CISSPの8ドメインにまたがる実践的なセキュリティトピックを、防御者と開発者の双方にとってわかりやすい形で解説しています。"
+  },
+  "sidebar": {
+    "cisspdDomains": "CISSPドメイン",
+    "recentActivity": "最近の活動"
+  },
+  "category": {
+    "articlesIn": "カテゴリ："
+  },
+  "search": {
+    "clearFilters": "フィルターをクリア",
+    "noResults": "該当する記事が見つかりませんでした。"
+  }
+}
