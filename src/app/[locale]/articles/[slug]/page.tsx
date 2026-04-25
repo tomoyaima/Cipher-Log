@@ -5,15 +5,27 @@ import { SidebarLayout } from '@/components/layout/SidebarLayout'
 import { ArticleBody } from '@/components/article/ArticleBody'
 import { Badge } from '@/components/ui/Badge'
 import { Link } from '@/i18n/navigation'
-import { getArticleBySlug } from '@/lib/articles'
+import { getArticleBySlug, getArticlesByLocale } from '@/lib/articles'
 import type { Article } from '@/lib/articles'
 import { formatDate } from '@/lib/utils'
 import type { CISSPDomain } from '@/lib/categories'
 import { Clock, ChevronLeft } from 'lucide-react'
 import { ShareButtons } from '@/components/article/ShareButtons'
+import { routing } from '@/i18n/routing'
 
 interface ArticlePageProps {
   params: Promise<{ locale: string; slug: string }>
+}
+
+export async function generateStaticParams() {
+  return (
+    await Promise.all(
+      routing.locales.map(async (locale) => {
+        const articles = await getArticlesByLocale(locale)
+        return articles.map(({ slug }) => ({ locale, slug }))
+      })
+    )
+  ).flat()
 }
 
 const SITE_URL = 'https://cipher-log.vercel.app'

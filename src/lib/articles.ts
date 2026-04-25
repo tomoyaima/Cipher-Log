@@ -1,12 +1,12 @@
 import {
   getPublishedArticles,
-  getArticleBySlugFromNotion,
-} from './notion'
+  getArticleBySlugFromMdx,
+} from './mdx'
 
-export type { Article } from './notion'
+export type { Article } from './mdx'
 
 export async function getArticlesByLocale(locale: string) {
-  const articles = await getPublishedArticles()
+  const articles = getPublishedArticles()
   return articles.filter((a) => a.locale === locale)
 }
 
@@ -16,7 +16,7 @@ export async function getFeaturedArticles(locale: string) {
 }
 
 export async function getArticleBySlug(slug: string, locale: string) {
-  return getArticleBySlugFromNotion(slug, locale)
+  return getArticleBySlugFromMdx(slug, locale)
 }
 
 export async function getArticlesByDomain(domain: string, locale: string) {
